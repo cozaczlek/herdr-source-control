@@ -208,11 +208,13 @@ export default class SourceControl extends View {
   askDiscard(files) {
     if (!files.length || !this.root) return;
     this.pending = { files, root: this.root, on: this.on };
-    const fresh = files.filter(f => f.status === "U").length, edited = files.length - fresh;
+    const count = status => files.filter(f => f.status === status).length;
+    const fresh = count("U"), gone = count("D"), edited = files.length - fresh - gone;
     const what = files.length === 1 ? `"${files[0].path}"` : `${files.length} files`;
     openOverlay({ mod: "confirm", kind: "dialog", width: 420, height: 190, props: {
       title: `Discard changes in ${what}?`,
       detail: [edited && `Edits to ${edited} tracked file${edited > 1 ? "s" : ""} will be lost for good.`,
+        gone && (gone > 1 ? `${gone} deleted files will be restored.` : "The deleted file will be restored."),
         fresh && `${fresh} untracked file${fresh > 1 ? "s" : ""} will be ${this.on || !mac() ? "deleted for good" : "moved to the Trash"}.`].filter(Boolean).join(" "),
       command: { name: "source-control.discard" } } });
   }
