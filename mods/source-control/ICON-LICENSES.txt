@@ -1,0 +1,2 @@
+icons/: Microsoft vscode-codicons, CC BY 4.0, https://github.com/microsoft/vscode-codicons (glyphs converted to SVG)
+files/ and file-icons.js: Seti UI (via VS Code), MIT, https://github.com/jesseweed/seti-ui (glyphs converted to SVG)

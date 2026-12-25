@@ -1,0 +1,4 @@
+.DS_Store
+# Herdr writes these editor helpers itself.
+mods/*/*.d.ts
+mods/*/jsconfig.json
